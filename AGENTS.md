@@ -12,7 +12,7 @@ WXies Team org homepage at `www.wxies.cn` — static Astro 7 + Tailwind 4 site (
 | Build / verification | `npm run build` → `dist/`; CI check = `dist/index.html` exists |
 | Single test / lint | none — `npm run build` is the only gate |
 
-Before finishing: `npm run build` exits 0 and `dist/index.html` exists. CI installs with `npm install` (not `npm ci`); on a dependency error run `npm install` before judging the build.
+CI installs with `npm install` (not `npm ci`); on a dependency error run `npm install` before judging the build — the build gate itself is the Definition of done below.
 
 ## Context loading
 
@@ -40,6 +40,6 @@ Before finishing: `npm run build` exits 0 and `dist/index.html` exists. CI insta
 - Write extra files into the site root at build time — deploy rsync deletes anything the build doesn't produce.
 - Touch panel-managed files (`.user.ini`, `.htaccess`, `.well-known/`) — they are rsync-excluded and stay on the server.
 
-## Output
+## Definition of done
 
-Chinese, lead with the conclusion. Keep instruction files in English.
+`npm run build` exits 0 and `dist/index.html` exists; a new page is linked from Navbar/Footer; desktop and mobile layouts checked for any layout/component change.
