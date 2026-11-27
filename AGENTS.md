@@ -6,7 +6,7 @@ WXies Team org homepage at `www.wxies.cn` — static Astro 7 + Tailwind 4 site (
 
 | Purpose | Command |
 | --- | --- |
-| Install dependencies | `npm install` (Node ≥ 22.12, per `engines`) |
+| Install dependencies | `npm install` (Node ≥ 22.23.4 — Astro 7 floor, also in `engines`) |
 | Local dev | `npm run dev` |
 | Preview built site | `npm run preview` |
 | Build / verification | `npm run build` → `dist/`; CI check = `dist/index.html` exists |
