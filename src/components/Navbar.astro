@@ -1,4 +1,5 @@
 ---
+import { asset } from '../lib/asset'
 // Navbar
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
@@ -14,7 +15,7 @@ const navLinks = [
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
     <div class="flex items-center justify-between h-[72px]">
       <a href={isHome ? '#' : '/'} class="flex items-center gap-3 group">
-        <img src="/icons/icon.svg" alt="唯蟹 Team" class="mark-shadow h-10 w-10 group-hover:scale-105 transition-transform duration-300" width="40" height="40" decoding="async" />
+        <img src={asset('/icons/icon.svg')} alt="唯蟹 Team" class="mark-shadow h-10 w-10 group-hover:scale-105 transition-transform duration-300" width="40" height="40" decoding="async" />
         <span class="font-[family-name:var(--font-display)] text-lg font-semibold text-[color:var(--color-midnight)] tracking-tight hidden sm:block">唯蟹 Team</span>
       </a>
 

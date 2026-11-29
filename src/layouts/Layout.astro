@@ -1,4 +1,5 @@
 ---
+import { asset } from '../lib/asset'
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 
@@ -28,9 +29,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="唯蟹Team, Xies' Group, Blog233, HoratioWeb, lujing, jack" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={asset('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={asset('/icons/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <meta name="robots" content="index, follow" />
@@ -40,14 +41,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content="/icons/og-512.png" />
+    <meta property="og:image" content={asset('/icons/og-512.png')} />
     <meta property="og:locale" content="zh_CN" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/icons/og-512.png" />
+    <meta name="twitter:image" content={asset('/icons/og-512.png')} />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -55,7 +56,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
       "@type": "Organization",
       "name": "唯蟹 Team",
       "url": "https://www.wxies.cn",
-      "logo": "https://www.wxies.cn/icons/og-512.png",
+      "logo": `https://www.wxies.cn${asset('/icons/og-512.png')}`,
       "description": "一群热爱技术、专注于创造有趣数字世界的伙伴们",
       "member": [
         { "@type": "Person", "name": "Horatio", "url": "https://horatio.cn/" },
