@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* 品牌标记投影：白色底的图标落到浅色页头上需要一层边界，平台不会替你加 */
+@utility mark-shadow {
+  filter: drop-shadow(0 1px 1px rgb(15 23 42 / 0.18)) drop-shadow(0 3px 6px rgb(15 23 42 / 0.12));
+}
+
 /*
  * Noto Sans SC 自托管在 static.horatio.cn，直接用 @font-face 引入：
  * 不再依赖第三方字体样式表，避免它阻塞首屏渲染（原 fonts.loli.net 的
