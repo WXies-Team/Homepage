@@ -16,7 +16,7 @@ CI installs with `npm install` (not `npm ci`); on a dependency error run `npm in
 
 ## 图标
 - 词标源 `design/logo.svg`；`design/logo.ai` 是 CorelDRAW 导出，e/a 的内孔已丢，不要再解析它。
-- `python3 compose-icons.py`（在 EPassport 仓）出 `public/icon.svg`，位图由 `build.mjs` 写入。
+- `python3 compose-icons.py`（在 EPassport 仓）出 `public/icons/icon.svg`，位图由 `build.mjs` 写入。
 
 ## Context loading
 
