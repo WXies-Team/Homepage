@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = '唯蟹 Team — We Quest On and On',
-  description = 'We Quest On and On'
+  title = '唯蟹 Team · We Quest On and On',
+  description = '六个爱折腾的人，把想法做成产品：日记、账号、短链与开发者工具。'
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxies.cn');
@@ -28,7 +28,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
     <link rel="preconnect" href="https://static.horatio.cn" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="唯蟹Team, Xies' Group, Blog233, HoratioWeb, lujing, jack" />
+    <meta name="keywords" content="唯蟹 Team, WXies, Horatio, Jack, Zane, Cheng, Cheri, wdw0" />
     <link rel="icon" href={asset('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={asset('/icons/icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
@@ -36,31 +36,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
     <meta name="generator" content={Astro.generator} />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={asset('/icons/og-512.png')} />
+    <meta property="og:image:alt" content="唯蟹 Team" />
     <meta property="og:locale" content="zh_CN" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={asset('/icons/og-512.png')} />
+    <meta name="twitter:image:alt" content="唯蟹 Team" />
 
-    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "唯蟹 Team",
       "url": "https://www.wxies.cn",
       "logo": `https://www.wxies.cn${asset('/icons/og-512.png')}`,
-      "description": "一群热爱技术、专注于创造有趣数字世界的伙伴们",
+      "description": "六个爱折腾的人，把想法做成产品：日记、账号、短链与开发者工具。",
       "member": [
         { "@type": "Person", "name": "Horatio", "url": "https://horatio.cn/" },
-        { "@type": "Person", "name": "Jack", "url": "https://blog.wj0.top/" }
+        { "@type": "Person", "name": "Jack", "url": "https://blog.wj0.top/" },
+        { "@type": "Person", "name": "Zane", "url": "https://blog.882007.xyz/" },
+        { "@type": "Person", "name": "Cheng" },
+        { "@type": "Person", "name": "Cheri" },
+        { "@type": "Person", "name": "wdw0" }
       ]
     })} />
 

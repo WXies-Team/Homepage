@@ -1,19 +1,18 @@
 ---
-// Service cards - keeps the self-deprecating copy from the original PHP site
 const services = [
   {
     title: '超快跑路速度',
-    desc: '从删库到跑路仅仅只需两分钟。我们以卓越删库跑路的能力被大家认可',
+    desc: '从删库到跑路，只需要两分钟。',
     icon: '/images/services/icon-1.png',
   },
   {
-    title: '低于50%的SLA保证',
-    desc: '我们为您提供极低的SLA保证，降低您网站的在线率。做垃圾，我们是认真的',
+    title: '低于 50% 的 SLA 保证',
+    desc: '极低的 SLA 保证，降低您网站的在线率。',
     icon: '/images/services/icon-2.png',
   },
   {
     title: '数据随处可见',
-    desc: '我们的云服务存在各种漏洞BUG，使数据100%暴露。为您的隐私不负任何保障',
+    desc: '云服务存在各种漏洞 bug，数据 100% 暴露。',
     icon: '/images/services/icon-3.png',
   },
 ];
@@ -21,21 +20,12 @@ const services = [
 
 <section id="services" class="py-28 md:py-32 bg-[color:var(--color-bg)]">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <!-- Heading -->
     <div class="text-center max-w-2xl mx-auto mb-20" data-reveal>
-      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[color:var(--color-primary)] font-semibold">
-        <span class="w-1.5 h-1.5 rounded-full bg-[color:var(--color-primary)]"></span>
-        What We Offer
-      </span>
-      <h2 class="mt-5 font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[color:var(--color-midnight)] tracking-tight">
+      <h2 class="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[color:var(--color-midnight)] tracking-tight">
         服务
       </h2>
-      <p class="mt-5 text-[color:var(--color-muted)] text-base md:text-lg leading-relaxed">
-        极具特色的服务内容，总有一款适合您
-      </p>
     </div>
 
-    <!-- Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {
         services.map((service, i) => (

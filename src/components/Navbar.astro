@@ -1,6 +1,5 @@
 ---
 import { asset } from '../lib/asset'
-// Navbar
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
 
@@ -60,7 +59,7 @@ const navLinks = [
     });
   }
 
-  // Handle home link click - scroll to top
+  // 品牌与「主页」链接用 # 占位，点击滚到顶部而不是跳转。
   document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();

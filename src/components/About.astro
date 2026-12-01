@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 
-// Team member section - keeps original 6 members and their data
 const avatarImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/members/*.jpg');
 
 const members = [
@@ -22,21 +21,12 @@ for (const [path, loader] of Object.entries(avatarImages)) {
 
 <section id="about" class="py-28 md:py-32 bg-[color:var(--color-bg-card)]">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <!-- Heading -->
     <div class="text-center max-w-2xl mx-auto mb-20" data-reveal>
-      <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[color:var(--color-primary)] font-semibold">
-        <span class="w-1.5 h-1.5 rounded-full bg-[color:var(--color-primary)]"></span>
-        Our Team
-      </span>
-      <h2 class="mt-5 font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[color:var(--color-midnight)] tracking-tight">
+      <h2 class="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[color:var(--color-midnight)] tracking-tight">
         成员
       </h2>
-      <p class="mt-5 text-[color:var(--color-muted)] text-base md:text-lg leading-relaxed">
-        团队的核心力量，每一位成员都是独一无二的存在
-      </p>
     </div>
 
-    <!-- Cards Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {
         members.map((member, i) => (
@@ -49,7 +39,7 @@ for (const [path, loader] of Object.entries(avatarImages)) {
               <div class="team-avatar mx-auto w-32 h-32 rounded-[20px] overflow-hidden bg-[color:var(--color-bg-card)] shadow-inner ring-4 ring-[color:var(--color-bg-card)]">
                 <Image
                   src={avatars[member.name]}
-                  alt={`${member.name} 的头像`}
+                  alt=""
                   class="w-full h-full object-cover"
                   loading="lazy"
                   width={128}
