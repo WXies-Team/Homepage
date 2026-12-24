@@ -1,5 +1,8 @@
 ---
 import { asset } from '../lib/asset'
+import font400 from '../assets/fonts/wxies-site-sans-sc-400.woff2?url';
+import font700 from '../assets/fonts/wxies-site-sans-sc-700.woff2?url';
+import fontLicense from '../assets/fonts/OFL.txt?url';
 import { members } from '../lib/team';
 import '../styles/global.css';
 import '../styles/glass.css';
@@ -28,8 +31,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
       document.documentElement.classList.add('js');
     </script>
     <link rel="preconnect" href="https://static.horatio.cn" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-400-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-700-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={font400} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={font700} />
+    <link rel="license" href={fontLicense} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="唯蟹 Team, WXies, Horatio, Jack, Zane, Cheng, Cheri, wdw0" />

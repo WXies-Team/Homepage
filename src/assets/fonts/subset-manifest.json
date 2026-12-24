@@ -1,0 +1,100 @@
+{
+  "tools": {
+    "fontTools": "4.63.0",
+    "brotli": "1.2.0"
+  },
+  "license": {
+    "official_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/LICENSE",
+    "official_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "ofl_file_sha256": "00b4ece91d2439c5800f8e52fce64cc042b1e5ccab8952255dfed01b64e4a04b"
+  },
+  "sources": {
+    "400": {
+      "url": "https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-400-normal.woff2",
+      "sha256": "95e3633b6a98f764ba3adfb54504a0cd4799328c009adf9081d6c1850f9c4c78"
+    },
+    "500": {
+      "url": "https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-500-normal.woff2",
+      "sha256": "885f52ca6a25fddde7641eaf9cf6d6fd9e8f1a454f99f77f0f1be1be0c6470a5"
+    },
+    "600": {
+      "url": "https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-600-normal.woff2",
+      "sha256": "afdd938d93c077809862ac1bb1720f9a9986fe4ed4e2a9df893492cd4b06e1c8"
+    },
+    "700": {
+      "url": "https://static.horatio.cn/resource/fonts/noto-sans-sc-chinese-simplified-700-normal.woff2",
+      "sha256": "e1df51edc00bce27b58044e829fb8ec6accc8a5daece475413de90d52818845c"
+    }
+  },
+  "chars": {
+    "count": 252,
+    "sha256": "89e5845c6a1b724c4d252ca932b4b8161227e022db8b99dc9bc2fc3a1d50cdbf",
+    "file": "subset-chars.txt"
+  },
+  "outputs": {
+    "400": {
+      "file": "wxies-site-sans-sc-400.woff2",
+      "orig_bytes": 1142552,
+      "bytes": 31716,
+      "sha256": "b001680fc8b5f3f965dc16b7e171d2e2bbae72fa8f3b7e1f56576c0321b2fa82",
+      "requested_chars": 252,
+      "cmap_chars": 252,
+      "outline_diffs": 0,
+      "metric_diffs": 0,
+      "layout_tables": [
+        "GSUB",
+        "GPOS",
+        "BASE",
+        "STAT"
+      ]
+    },
+    "500": {
+      "file": "wxies-site-sans-sc-500.woff2",
+      "orig_bytes": 1159128,
+      "bytes": 31908,
+      "sha256": "cccd1faab883570ab42671188bdaad133b7af62b9b34bd681e61deb516daa896",
+      "requested_chars": 252,
+      "cmap_chars": 252,
+      "outline_diffs": 0,
+      "metric_diffs": 0,
+      "layout_tables": [
+        "GSUB",
+        "GPOS",
+        "BASE",
+        "STAT"
+      ]
+    },
+    "600": {
+      "file": "wxies-site-sans-sc-600.woff2",
+      "orig_bytes": 1204348,
+      "bytes": 50988,
+      "sha256": "12a1f9dc382cb81de7e621fbdf1f5863336663a15b273dbcf8c835dbdf02d719",
+      "requested_chars": 252,
+      "cmap_chars": 252,
+      "outline_diffs": 0,
+      "metric_diffs": 0,
+      "layout_tables": [
+        "GSUB",
+        "GPOS",
+        "BASE",
+        "STAT"
+      ]
+    },
+    "700": {
+      "file": "wxies-site-sans-sc-700.woff2",
+      "orig_bytes": 1172244,
+      "bytes": 32244,
+      "sha256": "338f24b041af779dd390c57fd815f6db8233e168568e73b2f9d9c091bcf125cb",
+      "requested_chars": 252,
+      "cmap_chars": 252,
+      "outline_diffs": 0,
+      "metric_diffs": 0,
+      "layout_tables": [
+        "GSUB",
+        "GPOS",
+        "BASE",
+        "STAT"
+      ]
+    }
+  }
+}

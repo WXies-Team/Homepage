@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fonts:build": "python3 scripts/font_subsets.py build",
+    "fonts:check": "python3 scripts/font_subsets.py check"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
