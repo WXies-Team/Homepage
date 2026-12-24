@@ -108,5 +108,43 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
         });
       })();
     </script>
+
+    <script is:inline>
+      // 图片骨架：只给未完成的懒加载图片加 .is-loading，已缓存图片直接标记完成避免闪烁；
+      // 换页前中止上一页监听，IIFE + 标记避免 ClientRouter 重跑脚本时重复挂钩。
+      (() => {
+        if (window.__imgSkeletonHooked) return;
+        window.__imgSkeletonHooked = true;
+        let controller = null;
+
+        const settle = (wrap) => {
+          wrap.classList.remove('is-loading');
+          wrap.classList.add('is-loaded');
+        };
+
+        const initImageSkeletons = () => {
+          controller?.abort();
+          controller = new AbortController();
+          const { signal } = controller;
+
+          document.querySelectorAll('.img-skeleton').forEach((wrap) => {
+            const img = wrap.querySelector('img');
+            if (!img) return;
+            const done = () => settle(wrap);
+            if (img.complete) {
+              done();
+              return;
+            }
+            wrap.classList.add('is-loading');
+            img.addEventListener('load', done, { once: true, signal });
+            img.addEventListener('error', done, { once: true, signal });
+          });
+        };
+
+        document.addEventListener('astro:page-load', initImageSkeletons);
+        document.addEventListener('astro:before-swap', () => controller?.abort());
+        initImageSkeletons();
+      })();
+    </script>
   </body>
 </html>

@@ -140,6 +140,66 @@
 
 
 
+/* ---------- Image loading skeleton ----------
+ * 只由脚本给尚未完成的图片容器加 .is-loading；JS 关闭/失败时不显示骨架，
+ * 图片保持原样可见。::before 是静态底色，::after 只用 transform 扫光。 */
+@keyframes skeleton-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+:root {
+  --skeleton-tint: rgba(118, 118, 128, 0.16);
+  --skeleton-shine: rgba(255, 255, 255, 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --skeleton-tint: rgba(235, 235, 245, 0.12);
+    --skeleton-shine: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.img-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-skeleton img {
+  opacity: 1;
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.img-skeleton.is-loading img {
+  opacity: 0;
+}
+
+.img-skeleton.is-loading::before,
+.img-skeleton.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.img-skeleton.is-loading::before {
+  background: var(--skeleton-tint);
+}
+
+.img-skeleton.is-loading::after {
+  background: linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.4s var(--ease-standard) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton.is-loading::after {
+    animation: none !important;
+    transform: none;
+    background: none;
+  }
+}
+
 /* ---------- Mobile menu: 展开瞬间入场（收起仍是 display:none 瞬切，
  * 这样关闭后键盘焦点不会留在隐藏链接里） ---------- */
 @keyframes menu-in {

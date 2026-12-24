@@ -25,7 +25,7 @@ const avatars = import.meta.glob<ImageMetadata>('/src/assets/images/members/avat
             class={`team-card bg-[color:var(--color-bg-card)] rounded-[20px] shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_12px_-4px_rgba(0,0,0,0.3)] overflow-hidden`}
           >
             <div class="p-6 sm:p-10 bg-[color:var(--color-primary-soft)]">
-              <div class="team-avatar mx-auto w-32 h-32 rounded-[20px] overflow-hidden bg-[color:var(--color-bg-card)] shadow-inner ring-4 ring-[color:var(--color-bg-card)]">
+              <div class="team-avatar img-skeleton mx-auto w-32 h-32 rounded-[20px] overflow-hidden bg-[color:var(--color-bg-card)] shadow-inner ring-4 ring-[color:var(--color-bg-card)]" aria-hidden="true">
                 <Image
                   src={avatars[`/src/assets/images/members/avatar-${member.name}.jpg`]}
                   alt=""
