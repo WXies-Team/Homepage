@@ -27,8 +27,12 @@
       const backToTop = document.getElementById('back-to-top');
       if (!backToTop) return;
 
+      let shown = null;
       const toggleVisibility = () => {
-        if (window.scrollY > 300) {
+        const next = window.scrollY > 300;
+        if (next === shown) return;
+        shown = next;
+        if (next) {
           backToTop.classList.remove('opacity-0', 'invisible', 'translate-y-4', 'pointer-events-none');
           backToTop.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
         } else {

@@ -70,10 +70,13 @@
   --font-display: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
   --font-body: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
 
-  /* ---------- Animations: iOS Spring-like ---------- */
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-reverse: float 8s ease-in-out infinite reverse;
-  --animate-shimmer: shimmer 3s linear infinite;
+  /* ---------- Motion tokens: single source for homepage durations/easing ---------- */
+  --motion-fast: 200ms;
+  --motion-base: 250ms;
+  --motion-slow: 300ms;
+  --motion-page: 600ms;
+  --motion-hero: 700ms;
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* ---------- Dark Mode: iOS 18 ---------- */
@@ -107,29 +110,9 @@
   }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
-@keyframes bounce-dot {
-  0%, 80%, 100% {
-    transform: scale(0);
-  }
-  40% {
-    transform: scale(1);
-  }
-}
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
 
-@keyframes shimmer {
-  0% { background-position: -1000px 0; }
-  100% { background-position: 1000px 0; }
-}
 
 /* ---------- Mobile menu: 展开瞬间入场（收起仍是 display:none 瞬切，
  * 这样关闭后键盘焦点不会留在隐藏链接里） ---------- */
@@ -144,13 +127,13 @@
   }
 }
 #mobile-menu:not(.hidden) {
-  animation: menu-in 0.25s ease-out;
+  animation: menu-in var(--motion-base) ease-out;
 }
 
 /* ---------- Hero entrance: 纯 CSS，不等 JS，首屏可最快上屏 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter {
-    animation: fade-up 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation: fade-up var(--motion-hero) var(--ease-standard) both;
   }
   .hero-enter-1 { animation-delay: 0.08s; }
   .hero-enter-2 { animation-delay: 0.16s; }
@@ -163,8 +146,8 @@
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity var(--motion-page) var(--ease-standard),
+    transform var(--motion-page) var(--ease-standard);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
@@ -197,9 +180,8 @@ body {
 
 /* ---------- Service card: iOS 18 Style ---------- */
 .service-card {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform;
+  transition: transform var(--motion-slow) var(--ease-standard),
+              box-shadow var(--motion-slow) var(--ease-standard);
   border-radius: 20px;
 }
 
@@ -215,17 +197,12 @@ body {
 
 .service-icon-wrap img {
   filter: brightness(0.32) contrast(1.05);
-  transition: filter 0.3s ease;
-}
-
-.service-card:hover .service-icon-wrap img {
-  filter: brightness(0.32) contrast(1.05);
 }
 
 /* ---------- Team card: iOS 18 Style ---------- */
 .team-card {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform var(--motion-slow) var(--ease-standard),
+              box-shadow var(--motion-slow) var(--ease-standard);
   border-radius: 20px;
 }
 
@@ -235,7 +212,7 @@ body {
 }
 
 .team-avatar {
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform var(--motion-slow) var(--ease-standard);
 }
 
 .team-card:hover .team-avatar {
@@ -258,7 +235,7 @@ body {
   width: 0;
   height: 2px;
   background: var(--color-primary);
-  transition: width 0.3s ease, left 0.3s ease;
+  transition: width var(--motion-slow) ease, left var(--motion-slow) ease;
   border-radius: 1px;
 }
 
@@ -339,6 +316,11 @@ footer :focus-visible {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
 }
 
 /* ---------- Dark Mode Overrides ---------- */
@@ -356,10 +338,6 @@ footer :focus-visible {
   }
 
   .service-icon-wrap img {
-    filter: brightness(0.8) contrast(1.05);
-  }
-
-  .service-card:hover .service-icon-wrap img {
     filter: brightness(0.8) contrast(1.05);
   }
 
