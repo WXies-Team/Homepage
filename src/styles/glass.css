@@ -1,0 +1,23 @@
+/* ---------- Glass: 仅用于悬浮控件 ----------
+ * 只有无前缀 backdrop-filter 真正可用时才叠加半透明与模糊；不支持或用户要求
+ * 降低透明度时退回 --color-bg-card 不透明表面，避免内容透出影响对比度。 */
+.glass-control {
+  background-color: var(--color-bg-card);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass-control {
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  @media (prefers-color-scheme: dark) {
+    .glass-control {
+      background-color: rgba(28, 28, 30, 0.82);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-control {
+    background-color: var(--color-bg-card);
+    backdrop-filter: none;
+  }
+}

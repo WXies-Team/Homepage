@@ -293,37 +293,27 @@ body {
   background-clip: content-box;
 }
 
-/* ---------- Focus: 键盘可见焦点 ---------- */
+/* ---------- Focus: 键盘可见焦点 ----------
+ * 浅色用 primary-strong 保证在 Hero 浅底上 ≥3:1；暗色仍用 primary。
+ * 页脚是深底，改成白色描边；悬浮玻璃控件把描边收进实体表面内。 */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-primary-strong);
   outline-offset: 2px;
 }
+@media (prefers-color-scheme: dark) {
+  :focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+footer :focus-visible {
+  outline-color: #FFFFFF;
+}
+.glass-control:focus-visible {
+  outline-offset: -4px;
+}
 
-/* ---------- Glass: 仅用于悬浮控件 ----------
- * 只有支持 backdrop-filter 时才叠加半透明与模糊；不支持或用户要求降低透明度时
- * 退回 --color-bg-card 的不透明表面，避免内容透出影响对比度。 */
-.glass-control {
-  background-color: var(--color-bg-card);
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-control {
-    background-color: rgba(255, 255, 255, 0.82);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-  }
-  @media (prefers-color-scheme: dark) {
-    .glass-control {
-      background-color: rgba(28, 28, 30, 0.82);
-    }
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass-control {
-    background-color: var(--color-bg-card);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
+/* Glass 控件材质在 styles/glass.css：独立于 Tailwind 预处理，避免构建器把
+ * @supports 条件扩写成含 -webkit- 的 OR 而命中没有 unprefixed 声明的旧 Safari。 */
 
 /* ---------- Touch: 触屏没有 hover，按下给按压反馈 ---------- */
 @media (hover: none) {
