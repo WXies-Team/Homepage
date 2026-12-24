@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-/* Apple 图标投影（模仿 macOS 图标模板：offset≈1%、blur≈2–4.5%、纯黑 30%），按显示尺寸分三档 */
-@utility mark-shadow-sm {
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.30));
-}
+/* Apple 图标投影（模仿 macOS 图标模板：offset≈1%、blur≈2–4.5%、纯黑 30%） */
 @utility mark-shadow {
   filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.30));
 }
@@ -137,7 +134,6 @@
   }
   .hero-enter-1 { animation-delay: 0.08s; }
   .hero-enter-2 { animation-delay: 0.16s; }
-  .hero-enter-3 { animation-delay: 0.24s; }
 }
 
 /* ---------- Scroll reveal ----------
