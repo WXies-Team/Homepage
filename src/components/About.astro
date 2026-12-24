@@ -1,22 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import { members } from '../lib/team';
 
-const avatarImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/members/*.jpg');
-
-const members = [
-  { name: 'Horatio', role: '创始人', link: 'https://horatio.cn/' },
-  { name: 'Jack', role: '联合创始人', link: 'https://blog.wj0.top/' },
-  { name: 'Zane', role: '联合创始人', link: 'https://blog.882007.xyz/' },
-  { name: 'Cheng', role: '成员' },
-  { name: 'Cheri', role: '成员' },
-  { name: 'wdw0', role: '成员' },
-];
-
-const avatars: Record<string, ImageMetadata> = {};
-for (const [path, loader] of Object.entries(avatarImages)) {
-  const name = path.split('/').pop()!.replace('avatar-', '').replace('.jpg', '');
-  avatars[name] = (await loader()).default;
-}
+const avatars = import.meta.glob<ImageMetadata>('/src/assets/images/members/avatar-*.jpg', {
+  eager: true,
+  import: 'default',
+});
 ---
 
 <section id="about" class="py-20 md:py-28 bg-[color:var(--color-bg-card)]">
@@ -38,7 +27,7 @@ for (const [path, loader] of Object.entries(avatarImages)) {
             <div class="p-6 sm:p-10 bg-[color:var(--color-primary-soft)]">
               <div class="team-avatar mx-auto w-32 h-32 rounded-[20px] overflow-hidden bg-[color:var(--color-bg-card)] shadow-inner ring-4 ring-[color:var(--color-bg-card)]">
                 <Image
-                  src={avatars[member.name]}
+                  src={avatars[`/src/assets/images/members/avatar-${member.name}.jpg`]}
                   alt=""
                   class="w-full h-full object-cover"
                   loading="lazy"
