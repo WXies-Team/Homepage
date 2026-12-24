@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = '唯蟹 Team · We Quest On and On',
-  description = '六个爱折腾的人，把想法做成产品：日记、账号、短链与开发者工具。'
+  title = '唯蟹 Team',
+  description = '唯蟹 Team 是六人开发团队，开发日记、账号、短链和开发者工具。'
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxies.cn');
@@ -56,7 +56,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
       "name": "唯蟹 Team",
       "url": "https://www.wxies.cn",
       "logo": `https://www.wxies.cn${asset('/icons/og-512.png')}`,
-      "description": "六个爱折腾的人，把想法做成产品：日记、账号、短链与开发者工具。",
+      "description": "唯蟹 Team 是六人开发团队，开发日记、账号、短链和开发者工具。",
       "member": [
         { "@type": "Person", "name": "Horatio", "url": "https://horatio.cn/" },
         { "@type": "Person", "name": "Jack", "url": "https://blog.wj0.top/" },
@@ -69,7 +69,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
 
     <ClientRouter />
   </head>
-  <body class="antialiased">
+  <body id="top" class="antialiased">
     <slot />
 
     <script is:inline>
