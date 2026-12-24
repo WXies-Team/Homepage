@@ -27,18 +27,18 @@
     }
   },
   "chars": {
-    "count": 252,
-    "sha256": "89e5845c6a1b724c4d252ca932b4b8161227e022db8b99dc9bc2fc3a1d50cdbf",
+    "count": 238,
+    "sha256": "de2a54e6659e6a81ea247e0b74d2047dbd0d9474f0739a596cf1e5ee8d33c7b1",
     "file": "subset-chars.txt"
   },
   "outputs": {
     "400": {
       "file": "wxies-site-sans-sc-400.woff2",
       "orig_bytes": 1142552,
-      "bytes": 31716,
-      "sha256": "b001680fc8b5f3f965dc16b7e171d2e2bbae72fa8f3b7e1f56576c0321b2fa82",
-      "requested_chars": 252,
-      "cmap_chars": 252,
+      "bytes": 29544,
+      "sha256": "0747799e8a4916eaff600e957ff8f05dd0d532eea395796c1f0b21a5fc18a5c1",
+      "requested_chars": 238,
+      "cmap_chars": 238,
       "outline_diffs": 0,
       "metric_diffs": 0,
       "layout_tables": [
@@ -51,10 +51,10 @@
     "500": {
       "file": "wxies-site-sans-sc-500.woff2",
       "orig_bytes": 1159128,
-      "bytes": 31908,
-      "sha256": "cccd1faab883570ab42671188bdaad133b7af62b9b34bd681e61deb516daa896",
-      "requested_chars": 252,
-      "cmap_chars": 252,
+      "bytes": 29696,
+      "sha256": "c11eb2b01d2c2d03e686d052db7c6ff83b8342f550d79d4dabbf66644bafcbf1",
+      "requested_chars": 238,
+      "cmap_chars": 238,
       "outline_diffs": 0,
       "metric_diffs": 0,
       "layout_tables": [
@@ -67,10 +67,10 @@
     "600": {
       "file": "wxies-site-sans-sc-600.woff2",
       "orig_bytes": 1204348,
-      "bytes": 50988,
-      "sha256": "12a1f9dc382cb81de7e621fbdf1f5863336663a15b273dbcf8c835dbdf02d719",
-      "requested_chars": 252,
-      "cmap_chars": 252,
+      "bytes": 48712,
+      "sha256": "581f19b88d488f7c29f1108851fe4d24798e8de14e7f79659bfc4f618f5b858c",
+      "requested_chars": 238,
+      "cmap_chars": 238,
       "outline_diffs": 0,
       "metric_diffs": 0,
       "layout_tables": [
@@ -83,10 +83,10 @@
     "700": {
       "file": "wxies-site-sans-sc-700.woff2",
       "orig_bytes": 1172244,
-      "bytes": 32244,
-      "sha256": "338f24b041af779dd390c57fd815f6db8233e168568e73b2f9d9c091bcf125cb",
-      "requested_chars": 252,
-      "cmap_chars": 252,
+      "bytes": 29980,
+      "sha256": "47a120915fd7dc2b8450123a321b9a15c8d9aba81b3e137aa0b02eb544a5fd48",
+      "requested_chars": 238,
+      "cmap_chars": 238,
       "outline_diffs": 0,
       "metric_diffs": 0,
       "layout_tables": [

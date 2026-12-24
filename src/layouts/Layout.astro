@@ -13,9 +13,10 @@ interface Props {
   description?: string;
 }
 
+const siteDescription = '唯蟹 Team 是六人团队，开发日记、账号、短链和开发者工具。';
 const {
   title = '唯蟹 Team',
-  description = '唯蟹 Team 是六人开发团队，开发日记、账号、短链和开发者工具。'
+  description = siteDescription
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxies.cn');
@@ -36,7 +37,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
     <link rel="license" href={fontLicense} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="唯蟹 Team, WXies, Horatio, Jack, Zane, Cheng, Cheri, wdw0" />
     <link rel="icon" href={asset('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={asset('/icons/icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
@@ -64,7 +64,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.wxie
       "name": "唯蟹 Team",
       "url": "https://www.wxies.cn",
       "logo": `https://www.wxies.cn${asset('/icons/og-512.png')}`,
-      "description": "唯蟹 Team 是六人开发团队，开发日记、账号、短链和开发者工具。",
+      "description": siteDescription,
       "member": members.map(({ name, link }) => ({ "@type": "Person", name, url: link }))
     })} />
 
