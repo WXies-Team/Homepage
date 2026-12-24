@@ -4,9 +4,10 @@ WXies 团队组织主页（`www.wxies.cn`）：Astro 7 + Tailwind 4 静态站，
 
 ## 命令
 
-- 安装依赖：`npm install`（Node ≥ 22.23.4）
+- 安装依赖：`npm install`（Node ≥ 22.23.4；缺依赖时可 `npm ci --prefer-offline --no-audit --no-fund --no-update-notifier`）
 - 本地开发：`npm run dev`；预览构建产物：`npm run preview`
-- 构建与校验：`npm run build` → `dist/`；CI 检查 `dist/index.html` 存在；无独立测试/lint。CI 用 `npm install` 而非 `npm ci`。
+- 本地最小构建验证（编写代码时只跑它）：`npm run build` → `dist/`，并确认 `dist/index.html` 存在；无独立测试/lint
+- 完整构建/部署必须交给 GitHub Actions：`.github/workflows/deploy.yml` 负责 `npm ci`、构建、产物校验与 rsync 部署；本地不执行部署或重复 CI 的完整流程，需要部署/完整验证时推送或手动触发 workflow。
 
 ## 硬约束
 
@@ -18,4 +19,5 @@ WXies 团队组织主页（`www.wxies.cn`）：Astro 7 + Tailwind 4 静态站，
 
 ## 验证
 
-- `npm run build` 退出 0 且 `dist/index.html` 存在；新页面已从 Navbar 与 Footer 链接；布局/组件改动检查桌面与移动端。未运行的检查注明。
+- 编写代码时本地只跑最小 build 验证：`npm run build` 退出 0 且 `dist/index.html` 存在；新页面已从 Navbar 与 Footer 链接；布局/组件改动检查桌面与移动端。未运行的检查注明。
+- 完整构建/部署由 `.github/workflows/deploy.yml` 在 GitHub Actions 执行；本地不执行部署或完整 CI 打包流程。
