@@ -1,49 +1,49 @@
 ---
 const services = [
   {
-    title: '超快跑路速度',
-    desc: '从删库到跑路，只需要两分钟。',
+    title: '快速跑路',
+    desc: '只要两分钟。',
     icon: '/images/services/icon-1.png',
   },
   {
-    title: '低于 50% 的 SLA 保证',
-    desc: '极低的 SLA 保证，降低您网站的在线率。',
+    title: 'SLA 低于 50%',
+    desc: '不保证在线率。',
     icon: '/images/services/icon-2.png',
   },
   {
     title: '数据随处可见',
-    desc: '云服务存在各种漏洞 bug，数据 100% 暴露。',
+    desc: '云服务有漏洞，数据 100% 暴露。',
     icon: '/images/services/icon-3.png',
   },
 ];
 ---
 
-<section id="services" class="py-28 md:py-32 bg-[color:var(--color-bg)]">
+<section id="services" class="py-20 md:py-28 bg-[color:var(--color-bg)]">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-20" data-reveal>
+    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16" data-reveal>
       <h2 class="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold text-[color:var(--color-midnight)] tracking-tight">
         服务
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
       {
         services.map((service, i) => (
           <div
             data-reveal
             data-delay={i + 1}
-            class={`service-card bg-[color:var(--color-bg-card)] rounded-[20px] shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_12px_-4px_rgba(0,0,0,0.3)] p-10 text-center`}
+            class={`service-card bg-[color:var(--color-bg-card)] rounded-[20px] shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_12px_-4px_rgba(0,0,0,0.3)] p-6 sm:p-10 text-center`}
           >
-            <div class="service-icon-wrap mx-auto w-28 h-28 rounded-[16px] flex items-center justify-center mb-6 transition-all duration-500"
+            <div class="service-icon-wrap mx-auto w-28 h-28 rounded-[16px] flex items-center justify-center mb-6"
                  style="background: radial-gradient(circle at 30% 30%, rgba(0,122,255,0.12) 0%, rgba(52,199,89,0.08) 50%, rgba(0,122,255,0.04) 100%);">
               <div class="flex items-center justify-center w-full h-full p-4">
                 <img src={service.icon} alt="" class="max-w-full max-h-full object-contain" width="48" height="48" loading="lazy" decoding="async" />
               </div>
             </div>
-            <h3 class="font-[family-name:var(--font-display)] text-xl font-semibold text-[color:var(--color-midnight)] mb-4 leading-snug transition-colors duration-300">
+            <h3 class="font-[family-name:var(--font-display)] text-xl font-semibold text-[color:var(--color-midnight)] mb-3 leading-snug">
               {service.title}
             </h3>
-            <p class="text-sm text-[color:var(--color-muted)] leading-relaxed transition-colors duration-300">
+            <p class="text-sm text-[color:var(--color-muted)] leading-relaxed">
               {service.desc}
             </p>
           </div>

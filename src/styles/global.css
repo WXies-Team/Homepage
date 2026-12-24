@@ -49,10 +49,11 @@
 @theme {
   /* ---------- Colors: iOS 18 Light Mode ----------
    * 对比度按 HIG accessibility 的 WCAG AA（≤17pt 需 4.5:1）取值：
-   * primary 对白底 5.86:1、对 hero 渐变最深处 #E5E5EA 5.01:1；
+   * primary 用于图标、描边与大字；正文链接/悬停用 primary-strong
+   * （对白底 5.17:1、对 #F2F2F7 4.63:1）；
    * muted 对白底 5.07:1、对 #F2F2F7 4.54:1（原 #8E8E93 仅 3.26:1，不达标）。 */
   --color-primary: #3482FF;
-  /* 白字按钮底：浅色下与 primary 同值，暗色下需另取（见 @media dark） */
+  /* 白字按钮底：浅色 #2563EB 对白字 5.17:1；暗色另取见 @media dark */
   --color-primary-strong: #2563EB;
   --color-primary-soft: rgba(52, 130, 255, 0.08);
   --color-primary-soft-hover: rgba(52, 130, 255, 0.14);
@@ -78,10 +79,10 @@
 /* ---------- Dark Mode: iOS 18 ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    /* 暗色下 primary 当文字用（对 #000 5.76:1、对 #1C1C1E 4.66:1）；
-       白字按钮底另用 strong：#0A84FF 白字仅 3.65:1，#0A72E0 为 4.67:1。 */
+    /* 暗色下 primary 当文字/图标用（对 #000 7.07:1、对 #1C1C1E 5.73:1）；
+       白字按钮底另用 strong：#0A72E0 对白字 4.67:1。 */
     --color-primary: #5C93FF;
-    --color-primary-strong: #3482FF;
+    --color-primary-strong: #0A72E0;
     --color-primary-soft: rgba(92, 147, 255, 0.12);
     --color-primary-soft-hover: rgba(92, 147, 255, 0.2);
     --color-midnight: #FFFFFF;
@@ -292,11 +293,27 @@ body {
   background-clip: content-box;
 }
 
-/* ---------- Focus: 键盘可见焦点 ---------- */
+/* ---------- Focus: 键盘可见焦点 ----------
+ * 浅色用 primary-strong 保证在 Hero 浅底上 ≥3:1；暗色仍用 primary。
+ * 页脚是深底，改成白色描边；悬浮玻璃控件把描边收进实体表面内。 */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-primary-strong);
   outline-offset: 2px;
 }
+@media (prefers-color-scheme: dark) {
+  :focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+footer :focus-visible {
+  outline-color: #FFFFFF;
+}
+.glass-control:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Glass 控件材质在 styles/glass.css：独立于 Tailwind 预处理，避免构建器把
+ * @supports 条件扩写成含 -webkit- 的 OR 而命中没有 unprefixed 声明的旧 Safari。 */
 
 /* ---------- Touch: 触屏没有 hover，按下给按压反馈 ---------- */
 @media (hover: none) {
