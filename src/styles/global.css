@@ -195,6 +195,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---------- Short landscape: 手机横放（如 568×320、844×390）时，
+ * 主页扣除 72px 导航高度并收紧留白，404 同步压缩，首屏即可看到主操作按钮 ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-shell {
+    min-height: calc(100vh - 72px);
+    min-height: calc(100svh - 72px);
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
+  .notfound-icon {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+  }
+  .notfound-code {
+    font-size: 4.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .notfound-title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .notfound-desc {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
 /* ---------- Hero background mesh: iOS 18 Style ---------- */
 .hero-mesh {
   background:
